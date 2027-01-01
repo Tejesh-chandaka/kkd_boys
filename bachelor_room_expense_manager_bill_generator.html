@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KKD BOYS 😎 — Bachelor Room Expense & Monthly Bill Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 pb-24 sm:pb-10">
+  <!-- Login & Security Gate Overlay -->
+  <div id="loginGate" class="min-h-screen bg-gradient-to-br from-indigo-950 via-slate-900 to-violet-950 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center font-extrabold text-2xl shadow-inner mb-3">
+          6B
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">KKD BOYS 😎</h1>
+        <p class="text-xs text-indigo-100 mt-1">Secure Bachelor Room Expense Manager &amp; Cloud Backup</p>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div id="loginErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-3 py-2.5"></div>
+
+        <form id="loginForm" class="space-y-3.5">
+          <div>
+            <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Member Username / ID
+            </label>
+            <input
+              id="loginUsername"
+              type="text"
+              autocomplete="username"
+              required
+              placeholder="e.g., 8978"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Password
+            </label>
+            <input
+              id="loginPassword"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter your password"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            Login with Credentials
+          </button>
+        </form>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">or</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <button
+          id="googleSignInBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-sm font-bold shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.88-3c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.29v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.3 14.31A7.2 7.2 0 0 1 4.92 12c0-.8.14-1.58.38-2.31v-3.1H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.41l4.01-3.1z"/>
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.59l4.01 3.1c.94-2.83 3.58-4.94 6.7-4.94z"/>
+          </svg>
+          <span>Sign in with Google (Cloud Backup)</span>
+        </button>
+
+        <!-- Collapsible Demo Credentials Panel -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs">
+          <summary class="font-bold text-slate-700 cursor-pointer select-none">
+            Demo Credentials (Tap to view &amp; test)
+          </summary>
+          <div id="demoCredentialsList" class="mt-2.5 space-y-1.5 text-slate-600 font-mono text-[11px]">
+            <!-- Populated dynamically -->
+          </div>
+          <p class="mt-2 text-[11px] text-slate-500">
+            Admin can change all usernames, passwords &amp; permissions anytime inside <strong>Members</strong> tab.
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Protected App Container -->
+  <div id="app" class="hidden max-w-4xl mx-auto px-3 sm:px-6 pt-3 sm:pt-6">
+    <!-- Top Header Bar -->
+    <header class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-4 sm:p-5 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            6B
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">KKD BOYS 😎</h1>
+              <span id="activeUserBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                User
+              </span>
+              <span id="cloudStatusDot" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                Local Only
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Secure shared expenses, role-based rights, monthly bills &amp; Google backup
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="openAddExpenseBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add Expense</span>
+          </button>
+          <button
+            id="logoutBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Room Switcher, Month Selector & Quick Stats Strip -->
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-1.5">
+            <label for="roomSelect" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Room:</label>
+            <select
+              id="roomSelect"
+              class="bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            ></select>
+            <button
+              id="addRoomBtn"
+              type="button"
+              title="Create a new room"
+              class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer"
+            >
+              + Room
+            </button>
+            <button
+              id="editRoomBtn"
+              type="button"
+              title="Edit current room name"
+              class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer"
+            >
+              Edit
+            </button>
+            <button
+              id="deleteRoomBtn"
+              type="button"
+              title="Delete current room"
+              class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer"
+            >
+              Delete
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+          <div id="headerSummaryPills" class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Inline Edit Room Name Bar -->
+      <div id="editRoomBar" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+        <label for="editRoomNameInput" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Edit Room Name:</label>
+        <input
+          id="editRoomNameInput"
+          type="text"
+          maxlength="60"
+          placeholder="Enter new room name"
+          class="flex-1 min-w-[180px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <button
+          id="saveEditRoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+        >
+          Save
+        </button>
+        <button
+          id="cancelEditRoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+        >
+          Cancel
+        </button>
+      </div>
+    </header>
+
+    <!-- Non-blocking Toast / Status Banner -->
+    <div id="toastBanner" class="hidden mb-4 rounded-xl px-4 py-3 text-sm font-medium border shadow-sm transition-all"></div>
+
+    <!-- Navigation Tabs (Desktop / Tablet top bar) -->
+    <nav aria-label="Primary Sections" class="hidden sm:grid grid-cols-5 gap-1.5 bg-white border border-slate-200/80 p-1.5 rounded-2xl shadow-sm mb-5">
+      <button data-tab="home" type="button" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs lg:text-sm font-semibold transition cursor-pointer">
+        <span>🏠</span><span>Home</span>
+      </button>
+      <button data-tab="ledger" type="button" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs lg:text-sm font-semibold transition cursor-pointer">
+        <span>📒</span><span>Expenses</span>
+      </button>
+      <button data-tab="bills" type="button" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs lg:text-sm font-semibold transition cursor-pointer">
+        <span>🧾</span><span>Monthly Bill</span>
+      </button>
+      <button data-tab="roommates" type="button" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs lg:text-sm font-semibold transition cursor-pointer">
+        <span>👥</span><span>Members &amp; Rights</span>
+      </button>
+      <button data-tab="backup" type="button" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs lg:text-sm font-semibold transition cursor-pointer">
+        <span>☁️</span><span>Backup</span>
+      </button>
+    </nav>
+
+    <!-- Tab 0: Home Dashboard -->
+    <section id="view-home" class="tab-view space-y-4">
+      <div id="homeDashboardContainer" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Tab 1: Live Expenses Ledger -->
+    <section id="view-ledger" class="tab-view hidden space-y-4">
+            Export JSON Backup
+          </button>
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
+          >
+            Copy Monthly Bill Text
+          </button>
+          <button
+            id="resetSampleDataBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer"
+          >
+            Reset to Sample 6-Roommate Data
+          </button>
+        </div>
+
+        <div id="exportOutputBox" class="hidden mt-3">
+          <label for="exportTextarea" class="block text-xs font-semibold text-slate-600 mb-1">
+            Exported Output (Select &amp; Copy if needed):
+          </label>
+          <textarea
+            id="exportTextarea"
+            rows="6"
+            readonly
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-mono text-slate-700 focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Monthly Bill Generator & Settlement View -->
+    <section id="view-bills" class="tab-view hidden space-y-4">
+    </section>
+
+    <!-- Tab 3: Members, Credentials & Rights Management -->
+    <section id="view-roommates" class="tab-view hidden space-y-4">
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Members, Login Credentials &amp; Rights</h2>
+            <p id="roommatesSubtitle" class="text-xs text-slate-500 mt-0.5">
+              Admin can edit names, UPI IDs, phone numbers, login usernames, passwords, and granular permissions.
+            </p>
+          </div>
+        </div>
+        <div id="roommatesEditorContainer" class="grid grid-cols-1 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Google Cloud Backup, Drive JSON Export/Import & Audit Log -->
+    <section id="view-backup" class="tab-view hidden space-y-4">
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Google Account Cloud Backup &amp; Sync</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Safely backup all rooms, expenses, member credentials, rights, and monthly bills to Firebase Cloud Firestore.
+            </p>
+          </div>
+          <span id="backupConnectionBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+            Not Connected
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3">
+            <div class="text-slate-500 font-medium">Signed-in Cloud Account</div>
+            <div id="cloudAccountInfo" class="text-sm font-bold text-slate-900 mt-0.5 break-all">None (Local Storage)</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3">
+            <div class="text-slate-500 font-medium">Last Cloud Backup</div>
+            <div id="lastBackupTimestamp" class="text-sm font-bold text-slate-900 mt-0.5">Never</div>
+          </div>
+        </div>
+
+        <!-- Set Backup Gmail Address -->
+        <div class="bg-indigo-50/60 border border-indigo-200/70 rounded-xl p-3.5 space-y-2">
+          <label for="backupGmailInput" class="block text-xs font-bold text-slate-800">
+            Backup Gmail Address
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="backupGmailInput"
+              type="email"
+              placeholder="e.g., kkdboys.backup@gmail.com"
+              class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <button
+              id="saveBackupGmailBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer shrink-0"
+            >
+              Save Gmail
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Current Backup Gmail: <strong id="savedBackupGmailDisplay" class="text-slate-800">Not set</strong>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            id="downloadJsonBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer"
+          >
+            Export JSON File
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition cursor-pointer">
+            Import JSON Backup
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
+          >
+            Copy Monthly Bill Text
+          </button>
+          <button
+            id="resetSampleDataBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer"
+          >
+            Reset Sample Data
+          </button>
+        </div>
+        <div id="exportOutputBox" class="hidden mt-3">
+          <label for="exportTextarea" class="block text-xs font-semibold text-slate-600 mb-1">
+            Exported Output (Select &amp; Copy if needed):
+          </label>
+          <textarea
+            id="exportTextarea"
+            rows="6"
+            readonly
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-mono text-slate-700 focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Activity / Audit Log -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Activity &amp; Audit Log</h3>
+            <p class="text-xs text-slate-500">Tracks who added, edited, deleted expenses, settled bills, or changed rights.</p>
+          </div>
+        </div>
+        <div id="auditLogContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav aria-label="Mobile Navigation" class="sm:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-1.5 py-1.5 z-30">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button data-tab="home" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <span class="text-base leading-none mb-0.5">🏠</span><span>Home</span>
+      </button>
+      <button data-tab="ledger" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <span class="text-base leading-none mb-0.5">📒</span><span>Expenses</span>
+      </button>
+      <button data-tab="bills" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <span class="text-base leading-none mb-0.5">🧾</span><span>Monthly Bill</span>
+      </button>
+      <button data-tab="roommates" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <span class="text-base leading-none mb-0.5">👥</span><span>Members</span>
+      </button>
+      <button data-tab="backup" type="button" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <span class="text-base leading-none mb-0.5">☁️</span><span>Backup</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add / Edit Expense Modal -->
+  <div
+    id="expenseModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="expenseModalTitle"
+    class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto p-4 sm:p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h2 id="expenseModalTitle" class="text-lg font-extrabold text-slate-900">Add New Expense</h2>
+        <button
+          id="closeExpenseModalBtn"
+          type="button"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="expenseForm" class="mt-4 space-y-4">
+        <input type="hidden" id="editExpenseId" />
+
+        <!-- Amount & Date -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="expenseAmount" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                Amount (₹ INR) *
+              </label>
+              <button
+                id="toggleCalcBtn"
+                type="button"
+                class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded-lg transition cursor-pointer"
+              >
+                🧮 Calculator
+              </button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-base font-bold text-slate-500">₹</span>
+              <input
+                id="expenseAmount"
+                type="number"
+                step="0.01"
+                min="0.01"
+                required
+                placeholder="0.00"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-base font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <!-- Inline Expense Amount Calculator -->
+            <div id="inlineCalcPanel" class="hidden mt-2 bg-slate-100 border border-slate-200 rounded-2xl p-2.5 space-y-2">
+              <input
+                id="calcDisplay"
+                type="text"
+                inputmode="decimal"
+                placeholder="Type e.g. 120+45*2 & press Enter"
+                value="0"
+                class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-right text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <div class="grid grid-cols-4 gap-1.5 text-xs font-bold">
+                <button type="button" data-calc="C" class="calc-btn py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 cursor-pointer">C</button>
+                <button type="button" data-calc="DEL" class="calc-btn py-1.5 rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">⌫</button>
+                <button type="button" data-calc="/" class="calc-btn py-1.5 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200 cursor-pointer">÷</button>
+                <button type="button" data-calc="*" class="calc-btn py-1.5 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200 cursor-pointer">×</button>
+
+                <button type="button" data-calc="7" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">7</button>
+                <button type="button" data-calc="8" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">8</button>
+                <button type="button" data-calc="9" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">9</button>
+                <button type="button" data-calc="-" class="calc-btn py-1.5 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200 cursor-pointer">−</button>
+
+                <button type="button" data-calc="4" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">4</button>
+                <button type="button" data-calc="5" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">5</button>
+                <button type="button" data-calc="6" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">6</button>
+                <button type="button" data-calc="+" class="calc-btn py-1.5 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200 cursor-pointer">+</button>
+
+                <button type="button" data-calc="1" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">1</button>
+                <button type="button" data-calc="2" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">2</button>
+                <button type="button" data-calc="3" class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">3</button>
+                <button type="button" data-calc="=" class="calc-btn py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">=</button>
+
+                <button type="button" data-calc="0" class="calc-btn col-span-2 py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">0</button>
+                <button type="button" data-calc="." class="calc-btn py-1.5 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">.</button>
+                <button type="button" id="applyCalcBtn" class="py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">Use</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="expenseDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Date *
+            </label>
+            <input
+              id="expenseDate"
+              type="date"
+              required
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+        </div>
+
+        <!-- Paid By (1 of 6 Members) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Paid By (Select 1 Roommate) *
+          </label>
+          <div id="payerSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Category & Payment Mode -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="expenseCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Category *
+            </label>
+            <select
+              id="expenseCategory"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            >
+              <option value="Groceries">Groceries</option>
+              <option value="Rent">Rent</option>
+              <option value="Electricity">Electricity</option>
+              <option value="Wi-Fi">Wi-Fi</option>
+              <option value="Water/Gas">Water/Gas</option>
+              <option value="Miscellaneous">Miscellaneous</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Payment Mode *
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                data-mode="UPI Online"
+                class="mode-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer"
+              >
+                📱 UPI Online
+              </button>
+              <button
+                type="button"
+                data-mode="Cash"
+                class="mode-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer"
+              >
+                💵 Cash
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label for="expenseNote" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Note / Description
+          </label>
+          <input
+            id="expenseNote"
+            type="text"
+            maxlength="120"
+            placeholder="e.g., Rice, dal, veggies & milk or Monthly Wi-Fi fiber"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+
+        <!-- Split Selector (Equal among all 6 or Custom among selected members) -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Split Mode</span>
+            <div class="inline-flex rounded-xl bg-white border border-slate-200 p-0.5">
+              <button
+                id="splitEqualBtn"
+                type="button"
+                class="px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+              >
+                Equal (All 6)
+              </button>
+              <button
+                id="splitCustomBtn"
+                type="button"
+                class="px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+              >
+                Custom Members
+              </button>
+            </div>
+          </div>
+
+          <div id="customSplitMembersBox" class="hidden space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>Select who shares this expense:</span>
+              <div class="space-x-2">
+                <button id="selectAllSplitBtn" type="button" class="text-indigo-600 font-semibold hover:underline cursor-pointer">All 6</button>
+                <button id="clearSplitBtn" type="button" class="text-slate-600 font-semibold hover:underline cursor-pointer">Clear</button>
+              </div>
+            </div>
+            <div id="splitMemberCheckboxes" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Live Per-Person Share Preview -->
+          <div id="splitPreviewText" class="text-xs font-semibold text-indigo-700 bg-indigo-50/80 border border-indigo-100 rounded-xl px-3 py-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Form Error Box -->
+        <div id="expenseFormError" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            id="cancelExpenseBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            id="saveExpenseBtn"
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            Save Expense
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inline Non-Blocking Confirmation Bar -->
+  <div id="inlineConfirmBar" class="hidden fixed bottom-20 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 z-50 max-w-md bg-slate-900 text-white rounded-2xl shadow-xl p-4 border border-slate-700">
+    <p id="inlineConfirmText" class="text-xs font-medium mb-3"></p>
+    <div class="flex justify-end gap-2">
+      <button id="inlineConfirmCancel" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold cursor-pointer">Cancel</button>
+      <button id="inlineConfirmOk" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold cursor-pointer">Confirm</button>
+    </div>
+  </div>
+
+  <!-- Firebase Module for Google Auth & Cloud Firestore Backup -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithPopup,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'roomsplit6-default';
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+
+    try {
+      if (typeof __firebase_config !== 'undefined') {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        fbApp = initializeApp(firebaseConfig);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(fbAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(fbAuth);
+        }
+      }
+    } catch (err) {
+      console.warn('Firebase init skipped (offline/local mode):', err);
+    }
+
+    window.RoomSplitCloud = {
+      isReady: () => Boolean(fbAuth && fbDb),
+      getCurrentUser: () => (fbAuth ? fbAuth.currentUser : null),
+      async signInWithGoogle() {
+        if (!fbAuth) throw new Error('Cloud Auth is not configured in this environment. Please use Member Credentials login or JSON Backup.');
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(fbAuth, provider);
+        return result.user;
+      },
+      async backup(data) {
+        if (!fbAuth || !fbDb || !fbAuth.currentUser) {
+          throw new Error('Please connect your Google/Cloud account first.');
+        }
+        const uid = fbAuth.currentUser.uid;
+        const ref = doc(fbDb, 'artifacts', appId, 'users', uid, 'backups', 'roomsplit6_latest');
+        const payload = {
+          serializedState: JSON.stringify(data),
+          updatedAt: new Date().toISOString(),
+        };
+        await setDoc(ref, payload);
+        return payload.updatedAt;
+      },
+      async restore() {
+        if (!fbAuth || !fbDb || !fbAuth.currentUser) {
+          throw new Error('Please connect your Google/Cloud account first.');
+        }
+        const uid = fbAuth.currentUser.uid;
+        const ref = doc(fbDb, 'artifacts', appId, 'users', uid, 'backups', 'roomsplit6_latest');
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return null;
+        const raw = snap.data();
+        return {
+          state: JSON.parse(raw.serializedState),
+          updatedAt: raw.updatedAt,
+        };
+      },
+    };
+
+    if (fbAuth) {
+      onAuthStateChanged(fbAuth, () => {
+        if (typeof window.onRoomSplitCloudChange === 'function') {
+          window.onRoomSplitCloudChange();
+        }
+      });
+    }
+  </script>
+
+  <script>
+    /**
+     * RoomSplit 6 — Upgraded with Login Gate, Granular Permissions, Multi-Room Support, Audit Log & Cloud Backup
+     */
+    (function () {
+      const STORAGE_KEY = 'roomsplit6_state_v2';
+      const SESSION_KEY = 'roomsplit6_session_user_id';
+      const AVATAR_COLORS = [
+        'bg-indigo-600',
+        'bg-emerald-600',
+        'bg-amber-600',
+        'bg-rose-600',
+        'bg-violet-600',
+        'bg-cyan-600',
+      ];
+
+      function getCurrentMonthKey() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getOffsetMonthKey(offsetMonths) {
+        const d = new Date();
+        d.setDate(1);
+        d.setMonth(d.getMonth() + offsetMonths);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function formatMonthLabel(monthKey) {
+        if (!monthKey || monthKey.length < 7) return monthKey || '';
+        const [y, m] = monthKey.split('-').map(Number);
+        const d = new Date(y, (m || 1) - 1, 1);
+        return d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      }
+
+      function formatINR(amount) {
+        const num = Number(amount) || 0;
+        return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Failed to save state:', err);
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message, type = 'info') {
+        const banner = document.getElementById('toastBanner');
+        if (!banner) return;
+        const styles = {
+          success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+          error: 'bg-rose-50 border-rose-200 text-rose-800',
+          info: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+        };
+        banner.className = `mb-4 rounded-xl px-4 py-3 text-sm font-medium border shadow-sm transition-all ${styles[type] || styles.info}`;
+        banner.textContent = message;
+        banner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3500);
+      }
+
+      function defaultRights(isAdmin = false) {
+        return {
+          canAddExpense: true,
+          canEditOwn: true,
+          canEditAll: isAdmin,
+          canDeleteExpense: isAdmin,
+          canSettle: true,
+          canViewBills: true,
+        };
+      }
+
+      function createSampleData() {
+        const curMonth = getCurrentMonthKey();
+        const prevMonth = getOffsetMonthKey(-1);
+
+        const roommates = [
+          {
+            id: 'm1', name: 'Aarav', phone: '9876500001', upiId: 'aarav.room6@okicici',
+            username: '8978', password: '8978', role: 'Admin',
+            rights: defaultRights(true),
+          },
+          {
+            id: 'm2', name: 'Rohan', phone: '9876500002', upiId: 'rohan.kumar@ybl',
+            username: 'rohan', password: 'password2', role: 'Member',
+            rights: defaultRights(false),
+          },
+          {
+            id: 'm3', name: 'Karthik', phone: '9876500003', upiId: 'karthik.v@paytm',
+            username: 'karthik', password: 'password3', role: 'Member',
+            rights: defaultRights(false),
+          },
+          {
+            id: 'm4', name: 'Vikram', phone: '9876500004', upiId: 'vikram.s@okaxis',
+            username: 'vikram', password: 'password4', role: 'Member',
+            rights: defaultRights(false),
+          },
+          {
+            id: 'm5', name: 'Siddharth', phone: '9876500005', upiId: 'siddharth99@ibl',
+            username: 'siddharth', password: 'password5', role: 'Member',
+            rights: defaultRights(false),
+          },
+          {
+            id: 'm6', name: 'Nikhil', phone: '9876500006', upiId: 'nikhil.dev@okhdfcbank',
+            username: 'nikhil', password: 'password6', role: 'Member',
+            rights: defaultRights(false),
+          },
+        ];
+
+        const expenses = [
+          {
+            id: 'exp_101', roomId: 'room1', date: `${curMonth}-02`, amount: 18000, paidBy: 'm1',
+            category: 'Rent', paymentMode: 'UPI Online', note: 'Monthly 3BHK bachelor flat rent',
+            splitType: 'equal', splitWith: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+          },
+          {
+            id: 'exp_102', roomId: 'room1', date: `${curMonth}-04`, amount: 2400, paidBy: 'm2',
+            category: 'Groceries', paymentMode: 'UPI Online', note: '25kg rice bag, dal, cooking oil, tea & spices',
+            splitType: 'equal', splitWith: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+          },
+          {
+            id: 'exp_103', roomId: 'room1', date: `${curMonth}-06`, amount: 1198, paidBy: 'm3',
+            category: 'Wi-Fi', paymentMode: 'UPI Online', note: '300 Mbps fiber broadband plan',
+            splitType: 'equal', splitWith: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+          },
+          {
+            id: 'exp_104', roomId: 'room1', date: `${curMonth}-08`, amount: 1650, paidBy: 'm4',
+            category: 'Electricity', paymentMode: 'Cash', note: 'APEPDCL power bill (fans, fridge & water motor)',
+            splitType: 'equal', splitWith: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+          },
+          {
+            id: 'exp_105', roomId: 'room1', date: `${curMonth}-10`, amount: 950, paidBy: 'm1',
+            category: 'Water/Gas', paymentMode: 'Cash', note: 'Cooking gas cylinder tip + drinking water cans',
+            splitType: 'equal', splitWith: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+          },
+          {
+            id: 'exp_201', roomId: 'room1', date: `${prevMonth}-03`, amount: 18000, paidBy: 'm1',
+            category: 'Rent', paymentMode: 'UPI Online', note: 'Previous month flat rent',
+            splitType: 'equal', splitWith: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+          },
+        ];
+
+        return {
+          rooms: [
+            { id: 'room1', name: 'Flat 3BHK — Main Room' },
+            { id: 'room2', name: 'Weekend Trip / Extra Pool' },
+          ],
+          selectedRoomId: 'room1',
+          categories: ['Groceries', 'Rent', 'Electricity', 'Wi-Fi', 'Water/Gas', 'Miscellaneous'],
+          roommates,
+          expenses,
+          selectedMonth: curMonth,
+          activeTab: 'home',
+          settlements: { [prevMonth]: {}, [curMonth]: {} },
+          auditLog: [
+            {
+              id: 'log_init',
+              timestamp: new Date().toISOString(),
+              actor: 'System',
+              action: 'Initialized RoomSplit 6 with Admin (Aarav) and 5 Members.',
+            },
+          ],
+          lastBackupAt: null,
+          backupEmail: '',
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('roomsplit6_state_v1');
+          if (!raw) return createSampleData();
+          const parsed = JSON.parse(raw);
+          const fallback = createSampleData();
+          const roommates = (Array.isArray(parsed.roommates) && parsed.roommates.length === 6 ? parsed.roommates : fallback.roommates).map((r, i) => ({
+            ...fallback.roommates[i],
+            ...r,
+            role: r.role || (i === 0 ? 'Admin' : 'Member'),
+            rights: { ...defaultRights((r.role || (i === 0 ? 'Admin' : 'Member')) === 'Admin'), ...(r.rights || {}) },
+          }));
+          const expenses = Array.isArray(parsed.expenses)
+            ? parsed.expenses.map((e) => ({ ...e, roomId: e.roomId || 'room1' }))
+            : fallback.expenses;
+          return {
+            rooms: Array.isArray(parsed.rooms) && parsed.rooms.length > 0 ? parsed.rooms : fallback.rooms,
+            selectedRoomId: parsed.selectedRoomId || 'room1',
+            categories:
+              Array.isArray(parsed.categories) && parsed.categories.length > 0
+                ? parsed.categories
+                : fallback.categories,
+            roommates,
+            expenses,
+            selectedMonth: parsed.selectedMonth || getCurrentMonthKey(),
+            activeTab: parsed.activeTab || 'home',
+            settlements: parsed.settlements && typeof parsed.settlements === 'object' ? parsed.settlements : {},
+            auditLog: Array.isArray(parsed.auditLog) ? parsed.auditLog : fallback.auditLog,
+            lastBackupAt: parsed.lastBackupAt || null,
+            backupEmail: typeof parsed.backupEmail === 'string' ? parsed.backupEmail : '',
+          };
+        } catch (err) {
+          console.error('Failed to load state:', err);
+          return createSampleData();
+        }
+      }
+
+      let state = loadState();
+      let currentUser = null;
+      let modalPaidBy = 'm1';
+      let modalPaymentMode = 'UPI Online';
+      let modalSplitType = 'equal';
+      let modalSplitWith = [];
+      let pendingConfirmCallback = null;
+      let ledgerCategoryFilter = 'All';
+
+      function askInlineConfirm(text, onConfirm) {
+        const bar = document.getElementById('inlineConfirmBar');
+        const txt = document.getElementById('inlineConfirmText');
+        if (!bar || !txt) return;
+        txt.textContent = text;
+        pendingConfirmCallback = onConfirm;
+        bar.classList.remove('hidden');
+      }
+
+      function hideInlineConfirm() {
+        const bar = document.getElementById('inlineConfirmBar');
+        if (bar) bar.classList.add('hidden');
+        pendingConfirmCallback = null;
+      }
+
+      function openExpenseModal(expense) {
+        const modal = document.getElementById('expenseModal');
+        const title = document.getElementById('expenseModalTitle');
+        const errBox = document.getElementById('expenseFormError');
+        const catSelect = document.getElementById('expenseCategory');
+        if (!modal) return;
+        if (errBox) errBox.classList.add('hidden');
+
+        // Keep category dropdown synced with dynamic state.categories
+        if (catSelect) {
+          const cats = Array.isArray(state.categories) && state.categories.length > 0
+            ? state.categories
+            : ['Groceries', 'Rent', 'Electricity', 'Wi-Fi', 'Water/Gas', 'Miscellaneous'];
+          catSelect.innerHTML = cats
+            .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+            .join('');
+        }
+
+        if (expense) {
+          title.textContent = 'Edit Expense';
+          document.getElementById('editExpenseId').value = expense.id;
+          document.getElementById('expenseAmount').value = expense.amount;
+          document.getElementById('expenseDate').value = expense.date;
+          if (catSelect) {
+            if (expense.category && !state.categories.includes(expense.category)) {
+              catSelect.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(expense.category)}">${escapeHtml(expense.category)}</option>`);
+            }
+            catSelect.value = expense.category || state.categories[0] || 'Groceries';
+          }
+          document.getElementById('expenseNote').value = expense.note || '';
+          modalPaidBy = expense.paidBy || (currentUser ? currentUser.id : 'm1');
+          modalPaymentMode = expense.paymentMode || 'UPI Online';
+          modalSplitType = expense.splitType || 'equal';
+          modalSplitWith = Array.isArray(expense.splitWith) ? [...expense.splitWith] : state.roommates.map((r) => r.id);
+        } else {
+          title.textContent = 'Add New Expense';
+          document.getElementById('editExpenseId').value = '';
+          document.getElementById('expenseAmount').value = '';
+          document.getElementById('expenseDate').value = new Date().toISOString().slice(0, 10);
+          if (catSelect) {
+            catSelect.value = state.categories[0] || 'Groceries';
+          }
+          document.getElementById('expenseNote').value = '';
+          modalPaidBy = currentUser ? currentUser.id : 'm1';
+          modalPaymentMode = 'UPI Online';
+          modalSplitType = 'equal';
+          modalSplitWith = state.roommates.map((r) => r.id);
+        }
+
+        renderModalSelectors();
+        modal.classList.remove('hidden');
+      }
+
+      function closeExpenseModal() {
+        const modal = document.getElementById('expenseModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function renderModalSelectors() {
+        const payerGrid = document.getElementById('payerSelectorGrid');
+        if (payerGrid) {
+          payerGrid.innerHTML = state.roommates
+            .map((r) => {
+              const active = modalPaidBy === r.id;
+              return `<button type="button" data-payer-id="${escapeHtml(r.id)}" class="payer-btn py-2 px-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                active
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              }">${escapeHtml(r.name)}</button>`;
+            })
+            .join('');
+          payerGrid.querySelectorAll('.payer-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              modalPaidBy = btn.dataset.payerId;
+              renderModalSelectors();
+            });
+          });
+        }
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          const active = btn.dataset.mode === modalPaymentMode;
+          btn.className = `mode-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+          }`;
+        });
+
+        const eqBtn = document.getElementById('splitEqualBtn');
+        const cuBtn = document.getElementById('splitCustomBtn');
+        const customBox = document.getElementById('customSplitMembersBox');
+        if (eqBtn && cuBtn && customBox) {
+          if (modalSplitType === 'equal') {
+            eqBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+            cuBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+            customBox.classList.add('hidden');
+          } else {
+            eqBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+            cuBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+            customBox.classList.remove('hidden');
+          }
+        }
+
+        const cbBox = document.getElementById('splitMemberCheckboxes');
+        if (cbBox) {
+          cbBox.innerHTML = state.roommates
+            .map((r) => {
+              const checked = modalSplitWith.includes(r.id);
+              return `<label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" data-split-id="${escapeHtml(r.id)}" ${checked ? 'checked' : ''} class="split-cb rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>${escapeHtml(r.name)}</span>
+              </label>`;
+            })
+            .join('');
+          cbBox.querySelectorAll('.split-cb').forEach((cb) => {
+            cb.addEventListener('change', (e) => {
+              const id = e.target.dataset.splitId;
+              if (e.target.checked) {
+                if (!modalSplitWith.includes(id)) modalSplitWith.push(id);
+              } else {
+                modalSplitWith = modalSplitWith.filter((x) => x !== id);
+              }
+              updateSplitPreview();
+            });
+          });
+        }
+
+        updateSplitPreview();
+      }
+
+      function updateSplitPreview() {
+        const preview = document.getElementById('splitPreviewText');
+        if (!preview) return;
+        const amt = parseFloat(document.getElementById('expenseAmount')?.value) || 0;
+        const count = modalSplitType === 'equal' ? state.roommates.length : modalSplitWith.length;
+        if (count === 0) {
+          preview.textContent = 'Select at least 1 roommate to calculate per-person share.';
+          return;
+        }
+        const each = amt / count;
+        preview.textContent = `Split among ${count} member${count > 1 ? 's' : ''}: ${formatINR(each)} per person.`;
+      }
+
+      function buildMonthlyBillText() {
+        const report = calculateMonthlyReport(state.selectedMonth);
+        const roomName = (state.rooms.find((r) => r.id === state.selectedRoomId) || { name: 'Main Room' }).name;
+        const lines = [
+          `KKD BOYS 😎 — ${roomName}`,
+          `Month: ${formatMonthLabel(state.selectedMonth)}`,
+          `Total Spent: ${formatINR(report.totalSpent)}`,
+          '----------------------------------',
+        ];
+        report.memberSummaries.forEach(({ roommate, paid, share, net }) => {
+          const status = net > 0.009 ? `GET ${formatINR(net)}` : net < -0.009 ? `PAY ${formatINR(Math.abs(net))}` : 'SETTLED';
+          lines.push(`${roommate.name}: Paid ${formatINR(paid)} | Share ${formatINR(share)} | ${status}`);
+        });
+        return lines.join('\n');
+      }
+
+      function getCurrentUserFromSession() {
+        try {
+          const sid = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+          if (!sid) return null;
+          return state.roommates.find((r) => r.id === sid) || null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function calculateMonthlyReport(monthKey) {
+        const roomExpenses = state.expenses.filter((e) => (e.roomId || 'room1') === state.selectedRoomId);
+        const monthExpenses = roomExpenses.filter((e) => (e.date || '').startsWith(monthKey));
+        const totalSpent = monthExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const map = {};
+        state.roommates.forEach((r) => {
+          map[r.id] = { roommate: r, paid: 0, share: 0, net: 0 };
+        });
+        monthExpenses.forEach((e) => {
+          const amt = Number(e.amount) || 0;
+          if (map[e.paidBy]) map[e.paidBy].paid += amt;
+          const splitIds =
+            e.splitType === 'custom' && Array.isArray(e.splitWith) && e.splitWith.length > 0
+              ? e.splitWith.filter((id) => map[id])
+              : state.roommates.map((r) => r.id);
+          const each = splitIds.length > 0 ? amt / splitIds.length : 0;
+          splitIds.forEach((id) => {
+            if (map[id]) map[id].share += each;
+          });
+        });
+        const memberSummaries = Object.values(map).map((m) => ({
+          ...m,
+          net: m.paid - m.share,
+        }));
+        return { monthExpenses, totalSpent, memberSummaries };
+      }
+
+      function renderTabs() {
+        const active = state.activeTab || 'home';
+        document.querySelectorAll('.tab-view').forEach((el) => {
+          el.classList.toggle('hidden', el.id !== `view-${active}`);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isAct = btn.dataset.tab === active;
+          btn.className = `tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs lg:text-sm font-semibold transition cursor-pointer ${
+            isAct ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+          }`;
+        });
+        document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
+          const isAct = btn.dataset.tab === active;
+          btn.className = `mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer ${
+            isAct ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500'
+          }`;
+        });
+      }
+
+      function renderHomeDashboard() {
+        const el = document.getElementById('homeDashboardContainer');
+        if (!el) return;
+        const report = calculateMonthlyReport(state.selectedMonth);
+        const roomName = (state.rooms.find((r) => r.id === state.selectedRoomId) || { name: 'Main Room' }).name;
+        const mySummary = currentUser ? report.memberSummaries.find((m) => m.roommate.id === currentUser.id) : null;
+        const myNet = mySummary ? mySummary.net : 0;
+
+        el.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Room Total (${escapeHtml(formatMonthLabel(state.selectedMonth))})</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">${formatINR(report.totalSpent)}</div>
+              <div class="text-xs text-slate-500 mt-1">${escapeHtml(roomName)} • ${report.monthExpenses.length} expenses</div>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Share / Person</div>
+              <div class="text-2xl font-extrabold text-indigo-600 mt-1 tabular-nums">${formatINR(report.totalSpent / Math.max(1, state.roommates.length))}</div>
+              <div class="text-xs text-slate-500 mt-1">Across ${state.roommates.length} roommates</div>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Your Net Balance</div>
+              <div class="text-2xl font-extrabold mt-1 tabular-nums ${myNet >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${myNet >= 0 ? '+' : ''}${formatINR(myNet)}</div>
+              <div class="text-xs text-slate-500 mt-1">${myNet > 0.009 ? 'You will receive money' : myNet < -0.009 ? 'You need to pay' : 'You are settled'}</div>
+            </div>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Quick Balance Snapshot</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              ${report.memberSummaries
+                .map((m, idx) => {
+                  const color = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+                  return `<div class="border border-slate-200/70 rounded-xl p-3 flex items-center gap-2.5 bg-slate-50/50">
+                    <div class="w-9 h-9 rounded-lg ${color} text-white font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(m.roommate.name.slice(0, 2).toUpperCase())}</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.roommate.name)}</div>
+                      <div class="text-[11px] font-bold tabular-nums ${m.net >= -0.009 ? 'text-emerald-600' : 'text-rose-600'}">${m.net >= -0.009 ? 'Get ' : 'Pay '}${formatINR(Math.abs(m.net))}</div>
+                    </div>
+                  </div>`;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLedger() {
+        const container = document.getElementById('view-ledger');
+        if (!container) return;
+        const report = calculateMonthlyReport(state.selectedMonth);
+        const dynamicCats = Array.isArray(state.categories) && state.categories.length > 0
+          ? state.categories
+          : ['Groceries', 'Electricity', 'Rent', 'Wi-Fi', 'Water/Gas', 'Miscellaneous'];
+        const categories = ['All', ...dynamicCats];
+        const filteredExpenses = report.monthExpenses.filter((e) =>
+          ledgerCategoryFilter === 'All' ? true : e.category === ledgerCategoryFilter
+        );
+        const filteredTotal = filteredExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+        const filterChips = categories
+          .map((cat) => {
+            const active = ledgerCategoryFilter === cat;
+            return `<button type="button" data-cat-filter="${escapeHtml(cat)}" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }">${escapeHtml(cat)}</button>`;
+          })
+          .join('');
+
+        const rows = filteredExpenses
+          .slice()
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+          .map((e) => {
+            const payer = state.roommates.find((r) => r.id === e.paidBy);
+            const editable = canEditExpense(e);
+            const deletable = hasRight('canDeleteExpense');
+            return `<div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(e.category || 'Expense')}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(e.date)}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">• ${escapeHtml(e.paymentMode || 'UPI Online')}</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(e.note || e.category || 'Room Expense')}</div>
+                <div class="text-xs text-slate-500 mt-0.5">Paid by <strong>${escapeHtml(payer ? payer.name : 'Member')}</strong> • Split: ${e.splitType === 'custom' ? `${(e.splitWith || []).length} members` : 'All 6 Equal'}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-base font-extrabold text-slate-900 tabular-nums">${formatINR(e.amount)}</div>
+                <div class="flex items-center justify-end gap-1.5 mt-2">
+                  ${editable ? `<button type="button" data-edit-id="${escapeHtml(e.id)}" class="edit-exp-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-indigo-700 text-[11px] font-bold cursor-pointer">Edit</button>` : ''}
+                  ${deletable ? `<button type="button" data-del-id="${escapeHtml(e.id)}" class="del-exp-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold cursor-pointer">Delete</button>` : ''}
+                </div>
+              </div>
+            </div>`;
+          })
+          .join('');
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900">Expenses Ledger (${filteredExpenses.length})</h2>
+            <span class="text-xs font-bold text-slate-600 tabular-nums">${escapeHtml(ledgerCategoryFilter)} Total: ${formatINR(filteredTotal)}</span>
+          </div>
+
+          <!-- Manage Expense Categories (Add / Edit / Delete) -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Manage Categories</span>
+              <div class="flex items-center gap-1.5 w-full sm:w-auto">
+                <input
+                  id="newCategoryInput"
+                  type="text"
+                  maxlength="30"
+                  placeholder="New category (e.g., Maid, Milk)"
+                  class="flex-1 sm:w-52 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                  id="addCategoryBtn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 cursor-pointer"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${dynamicCats
+                .map(
+                  (cat, idx) => `<div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-800">
+                    <span>${escapeHtml(cat)}</span>
+                    <button type="button" data-cat-edit-idx="${idx}" title="Edit category" class="cat-edit-btn text-indigo-600 hover:text-indigo-800 px-1 cursor-pointer">✎</button>
+                    <button type="button" data-cat-del-idx="${idx}" title="Delete category" class="cat-del-btn text-rose-600 hover:text-rose-800 px-0.5 cursor-pointer">✕</button>
+                  </div>`
+                )
+                .join('')}
+            </div>
+            <div id="editCategoryInlineBar" class="hidden pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <input id="editCategoryInput" type="text" maxlength="30" class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="saveEditCategoryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Save</button>
+              <button id="cancelEditCategoryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Cancel</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${filterChips}
+          </div>
+          <div class="space-y-2.5">
+            ${rows || `<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">No <strong>${escapeHtml(ledgerCategoryFilter)}</strong> expenses found for this month. Tap <strong>+ Add Expense</strong> to start.</div>`}
+          </div>
+        `;
+
+        container.querySelector('#addCategoryBtn')?.addEventListener('click', () => {
+          const input = container.querySelector('#newCategoryInput');
+          const name = (input?.value || '').trim();
+          if (!name) {
+            showToast('Enter a category name first.', 'error');
+            return;
+          }
+          if (state.categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
+            showToast(`Category "${name}" already exists.`, 'error');
+            return;
+          }
+          state.categories.push(name);
+          logAudit(`Added expense category "${name}".`);
+          saveState();
+          renderLedger();
+          showToast(`Category "${name}" added.`, 'success');
+        });
+
+        let editingCatIdx = -1;
+        container.querySelectorAll('.cat-edit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingCatIdx = Number(btn.dataset.catEditIdx);
+            const bar = container.querySelector('#editCategoryInlineBar');
+            const input = container.querySelector('#editCategoryInput');
+            if (!bar || !input || !state.categories[editingCatIdx]) return;
+            input.value = state.categories[editingCatIdx];
+            bar.classList.remove('hidden');
+            input.focus();
+          });
+        });
+
+        container.querySelector('#cancelEditCategoryBtn')?.addEventListener('click', () => {
+          container.querySelector('#editCategoryInlineBar')?.classList.add('hidden');
+          editingCatIdx = -1;
+        });
+
+        container.querySelector('#saveEditCategoryBtn')?.addEventListener('click', () => {
+          const input = container.querySelector('#editCategoryInput');
+          const newName = (input?.value || '').trim();
+          if (editingCatIdx < 0 || !state.categories[editingCatIdx]) return;
+          if (!newName) {
+            showToast('Category name cannot be empty.', 'error');
+            return;
+          }
+          const oldName = state.categories[editingCatIdx];
+          if (
+            newName.toLowerCase() !== oldName.toLowerCase() &&
+            state.categories.some((c) => c.toLowerCase() === newName.toLowerCase())
+          ) {
+            showToast(`Category "${newName}" already exists.`, 'error');
+            return;
+          }
+          state.categories[editingCatIdx] = newName;
+          // Update existing expenses that used the old category name
+          state.expenses.forEach((exp) => {
+            if (exp.category === oldName) exp.category = newName;
+          });
+          if (ledgerCategoryFilter === oldName) ledgerCategoryFilter = newName;
+          logAudit(`Renamed category "${oldName}" to "${newName}".`);
+          saveState();
+          renderLedger();
+          showToast(`Category renamed to "${newName}".`, 'success');
+        });
+
+        container.querySelectorAll('.cat-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.catDelIdx);
+            const catName = state.categories[idx];
+            if (!catName) return;
+            if (state.categories.length <= 1) {
+              showToast('At least one category must remain.', 'error');
+              return;
+            }
+            askInlineConfirm(`Delete category "${catName}"?`, () => {
+              state.categories.splice(idx, 1);
+              if (ledgerCategoryFilter === catName) ledgerCategoryFilter = 'All';
+              logAudit(`Deleted expense category "${catName}".`);
+              saveState();
+              renderLedger();
+              showToast(`Deleted category "${catName}".`, 'info');
+            });
+          });
+        });
+
+        container.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            ledgerCategoryFilter = btn.dataset.catFilter || 'All';
+            renderLedger();
+          });
+        });
+
+        container.querySelectorAll('.edit-exp-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const exp = state.expenses.find((x) => x.id === btn.dataset.editId);
+            if (exp) openExpenseModal(exp);
+          });
+        });
+        container.querySelectorAll('.del-exp-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delId;
+            askInlineConfirm('Delete this expense entry?', () => {
+              state.expenses = state.expenses.filter((x) => x.id !== id);
+              logAudit(`Deleted expense ${id}.`);
+              saveState();
+              renderAll();
+              showToast('Expense deleted.', 'info');
+            });
+          });
+        });
+      }
+
+      function renderBillsAndSettlements() {
+        const container = document.getElementById('view-bills');
+        if (!container) return;
+        const report = calculateMonthlyReport(state.selectedMonth);
+        const debtors = report.memberSummaries.filter((m) => m.net < -0.009).map((m) => ({ ...m, amount: Math.abs(m.net) }));
+        const creditors = report.memberSummaries.filter((m) => m.net > 0.009).map((m) => ({ ...m, amount: m.net }));
+        const transfers = [];
+        let i = 0;
+        let j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          const pay = Math.min(debtors[i].amount, creditors[j].amount);
+          if (pay > 0.009) {
+            transfers.push({ from: debtors[i].roommate, to: creditors[j].roommate, amount: pay });
+          }
+          debtors[i].amount -= pay;
+          creditors[j].amount -= pay;
+          if (debtors[i].amount <= 0.009) i += 1;
+          if (creditors[j].amount <= 0.009) j += 1;
+        }
+
+        const transferCards = transfers
+          .map((t) => {
+            const upiUrl = `upi://pay?pa=${encodeURIComponent(t.to.upiId || '')}&pn=${encodeURIComponent(t.to.name)}&am=${t.amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('KKD BOYS Monthly Bill')}`;
+            return `<div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm font-semibold text-slate-800">
+                <strong>${escapeHtml(t.from.name)}</strong> pays <strong>${escapeHtml(t.to.name)}</strong>
+                <span class="ml-2 text-base font-extrabold text-indigo-700 tabular-nums">${formatINR(t.amount)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${t.to.upiId ? `<a href="${upiUrl}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Pay UPI</a>` : ''}
+              </div>
+            </div>`;
+          })
+          .join('');
+
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-slate-900">Monthly Bill — ${escapeHtml(formatMonthLabel(state.selectedMonth))}</h2>
+              <span class="text-sm font-extrabold text-indigo-600 tabular-nums">${formatINR(report.totalSpent)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${report.memberSummaries
+                .map(
+                  (m) => `<div class="border border-slate-200/70 rounded-xl p-3 bg-slate-50/60 flex items-center justify-between text-xs">
+                    <div>
+                      <div class="font-bold text-slate-900">${escapeHtml(m.roommate.name)}</div>
+                      <div class="text-slate-500">Paid ${formatINR(m.paid)} • Share ${formatINR(m.share)}</div>
+                    </div>
+                    <div class="font-extrabold tabular-nums ${m.net >= -0.009 ? 'text-emerald-600' : 'text-rose-600'}">${m.net >= -0.009 ? '+' : ''}${formatINR(m.net)}</div>
+                  </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900">Suggested Settlements (UPI / Cash)</h3>
+            ${transferCards || '<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm font-semibold text-emerald-700">Everyone is settled for this month!</div>'}
+          </div>
+        `;
+      }
+
+      function renderRoommatesEditor() {
+        const container = document.getElementById('roommatesEditorContainer');
+        if (!container) return;
+        const admin = isAdmin();
+        const rightLabels = [
+          { key: 'canAddExpense', label: 'Add Expenses' },
+          { key: 'canEditOwn', label: 'Edit Own' },
+          { key: 'canEditAll', label: 'Edit All' },
+          { key: 'canDeleteExpense', label: 'Delete Expenses' },
+          { key: 'canSettle', label: 'Mark Settle' },
+          { key: 'canViewBills', label: 'View Bills' },
+        ];
+
+        container.innerHTML = state.roommates
+          .map((r) => {
+            const isSelf = currentUser && currentUser.id === r.id;
+            const canManageThisMember = admin;
+            const rRights = r.rights || defaultRights(r.role === 'Admin');
+
+            return `<div class="border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 bg-slate-50/50 space-y-3" data-member-card="${escapeHtml(r.id)}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm text-slate-900">
+                  ${escapeHtml(r.name)}
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${r.role === 'Admin' ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-700'} ml-1">${escapeHtml(r.role)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono text-slate-500">ID: ${escapeHtml(r.username)}</span>
+                  ${canManageThisMember ? `<button type="button" data-save-member="${escapeHtml(r.id)}" class="save-member-btn px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition cursor-pointer">Save Changes</button>` : ''}
+                </div>
+              </div>
+
+              ${
+                canManageThisMember
+                  ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+                      <label class="block">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Name</span>
+                        <input type="text" data-field="name" value="${escapeHtml(r.name)}" class="member-input mt-0.5 w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                      </label>
+                      <label class="block">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">UPI ID</span>
+                        <input type="text" data-field="upiId" value="${escapeHtml(r.upiId || '')}" class="member-input mt-0.5 w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                      </label>
+                      <label class="block">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Phone</span>
+                        <input type="text" data-field="phone" value="${escapeHtml(r.phone || '')}" class="member-input mt-0.5 w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                      </label>
+                      <label class="block">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Login ID</span>
+                        <input type="text" data-field="username" value="${escapeHtml(r.username || '')}" class="member-input mt-0.5 w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-mono font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                      </label>
+                      <label class="block">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Password</span>
+                        <input type="text" data-field="password" value="${escapeHtml(r.password || '')}" class="member-input mt-0.5 w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-mono font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                      </label>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200/70">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">View &amp; Edit Rights</div>
+                      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                        ${rightLabels
+                          .map((rl) => {
+                            const checked = r.role === 'Admin' ? true : Boolean(rRights[rl.key]);
+                            const disabled = r.role === 'Admin' ? 'disabled' : '';
+                            return `<label class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer ${r.role === 'Admin' ? 'opacity-60' : 'hover:border-indigo-300'}">
+                              <input type="checkbox" data-right-key="${rl.key}" ${checked ? 'checked' : ''} ${disabled} class="member-right-cb rounded text-indigo-600 focus:ring-indigo-500" />
+                              <span>${rl.label}</span>
+                            </label>`;
+                          })
+                          .join('')}
+                      </div>
+                    </div>`
+                  : `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                      <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-2"><span class="text-slate-400">UPI:</span> <span class="font-semibold text-slate-800">${escapeHtml(r.upiId || 'Not set')}</span></div>
+                      <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-2"><span class="text-slate-400">Phone:</span> <span class="font-semibold text-slate-800">${escapeHtml(r.phone || 'Not set')}</span></div>
+                      <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-2"><span class="text-slate-400">Password:</span> <span class="font-mono text-slate-800">${isSelf ? escapeHtml(r.password) : '••••••'}</span></div>
+                    </div>`
+              }
+            </div>`;
+          })
+          .join('');
+
+        if (admin) {
+          container.querySelectorAll('.save-member-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const memberId = btn.dataset.saveMember;
+              const card = container.querySelector(`[data-member-card="${memberId}"]`);
+              const member = state.roommates.find((m) => m.id === memberId);
+              if (!card || !member) return;
+
+              card.querySelectorAll('.member-input').forEach((input) => {
+                const field = input.dataset.field;
+                if (field) member[field] = input.value.trim();
+              });
+
+              if (member.role !== 'Admin') {
+                member.rights = member.rights || defaultRights(false);
+                card.querySelectorAll('.member-right-cb').forEach((cb) => {
+                  const key = cb.dataset.rightKey;
+                  if (key) member.rights[key] = cb.checked;
+                });
+              }
+
+              logAudit(`Updated profile & permissions for ${member.name}.`);
+              saveState();
+              renderAll();
+              showToast(`Saved changes & rights for ${member.name}.`, 'success');
+            });
+          });
+        }
+      }
+
+      function isAdmin() {
+        return currentUser && currentUser.role === 'Admin';
+      }
+
+      function hasRight(rightKey) {
+        if (!currentUser) return false;
+        if (currentUser.role === 'Admin') return true;
+        return Boolean(currentUser.rights && currentUser.rights[rightKey]);
+      }
+
+      function canEditExpense(exp) {
+        if (!currentUser) return false;
+        if (currentUser.role === 'Admin') return true;
+        if (hasRight('canEditAll')) return true;
+        if (hasRight('canEditOwn') && exp.paidBy === currentUser.id) return true;
+        return false;
+      }
+
+      function logAudit(action) {
+        const actor = currentUser ? `${currentUser.name} (${currentUser.role})` : 'Guest';
+        state.auditLog.unshift({
+          id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          timestamp: new Date().toISOString(),
+          actor,
+          action,
+        });
+        if (state.auditLog.length > 100) state.auditLog.length = 100;
+      }
+
+      function renderDemoCredentials() {
+        const el = document.getElementById('demoCredentialsList');
+        if (!el) return;
+        el.innerHTML = state.roommates
+          .map(
+            (r) => `<div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+              <span><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.role)})</span>
+              <span>${escapeHtml(r.username)} / ${escapeHtml(r.password)}</span>
+            </div>`
+          )
+          .join('');
+      }
+
+      function updateAuthGateUI() {
+        const gate = document.getElementById('loginGate');
+        const app = document.getElementById('app');
+        if (!currentUser) {
+          gate.classList.remove('hidden');
+          app.classList.add('hidden');
+          renderDemoCredentials();
+        } else {
+          gate.classList.add('hidden');
+          app.classList.remove('hidden');
+          renderAll();
+        }
+      }
+
+      function renderHeader() {
+        // Active user badge
+        const userBadge = document.getElementById('activeUserBadge');
+        if (userBadge && currentUser) {
+          userBadge.textContent = `${currentUser.name} • ${currentUser.role}`;
+        }
+
+        // Room selector
+        const roomSelect = document.getElementById('roomSelect');
+        if (roomSelect) {
+          roomSelect.innerHTML = state.rooms
+            .map((r) => `<option value="${escapeHtml(r.id)}" ${r.id === state.selectedRoomId ? 'selected' : ''}>${escapeHtml(r.name)}</option>`)
+            .join('');
+        }
+
+        // Cloud status pill
+        const cloudDot = document.getElementById('cloudStatusDot');
+        const cloudUser = window.RoomSplitCloud && window.RoomSplitCloud.getCurrentUser();
+        if (cloudDot) {
+          if (cloudUser) {
+            cloudDot.textContent = 'Cloud Synced';
+            cloudDot.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          } else {
+            cloudDot.textContent = 'Local Only';
+            cloudDot.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+          }
+        }
+      }
+
+      function renderBackupAndAudit() {
+        const badge = document.getElementById('backupConnectionBadge');
+        const acctEl = document.getElementById('cloudAccountInfo');
+        const lastEl = document.getElementById('lastBackupTimestamp');
+        const gmailInput = document.getElementById('backupGmailInput');
+        const gmailDisplay = document.getElementById('savedBackupGmailDisplay');
+        const logContainer = document.getElementById('auditLogContainer');
+
+        const cloudUser = window.RoomSplitCloud && window.RoomSplitCloud.getCurrentUser();
+        if (badge) {
+          if (cloudUser) {
+            badge.textContent = 'Connected';
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          } else {
+            badge.textContent = 'Not Connected';
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200';
+          }
+        }
+
+        if (acctEl) {
+          acctEl.textContent = cloudUser ? (cloudUser.email || cloudUser.uid || 'Cloud Account') : 'None (Local Storage)';
+        }
+
+        if (lastEl) {
+          lastEl.textContent = state.lastBackupAt
+            ? new Date(state.lastBackupAt).toLocaleString('en-IN')
+            : 'Never';
+        }
+
+        if (gmailInput && document.activeElement !== gmailInput) {
+          gmailInput.value = state.backupEmail || '';
+        }
+
+        if (gmailDisplay) {
+          gmailDisplay.textContent = state.backupEmail || 'Not set';
+        }
+
+        if (logContainer) {
+          const logs = Array.isArray(state.auditLog) ? state.auditLog : [];
+          logContainer.innerHTML = logs.length
+            ? logs
+                .map(
+                  (item) => `<div class="border border-slate-200/70 rounded-xl px-3 py-2 bg-slate-50/70 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <div>
+                      <span class="font-bold text-slate-800">${escapeHtml(item.actor || 'System')}:</span>
+                      <span class="text-slate-600"> ${escapeHtml(item.action || '')}</span>
+                    </div>
+                    <span class="text-[11px] text-slate-400 shrink-0">${item.timestamp ? escapeHtml(new Date(item.timestamp).toLocaleString('en-IN')) : ''}</span>
+                  </div>`
+                )
+                .join('')
+            : '<div class="text-xs text-slate-500 py-4 text-center">No activity logged yet.</div>';
+        }
+      }
+
+      function renderAll() {
+        if (!currentUser) return;
+        renderHeader();
+        renderTabs();
+        renderHomeDashboard();
+        renderLedger();
+        renderBillsAndSettlements();
+        renderRoommatesEditor();
+        renderBackupAndAudit();
+      }
+
+      window.onRoomSplitCloudChange = () => {
+        renderHeader();
+        renderBackupAndAudit();
+      };
+
+      function bindEvents() {
+        // Tab navigation (Desktop & Mobile)
+        document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            if (!tab) return;
+            state.activeTab = tab;
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
+          const pwd = document.getElementById('loginPassword').value;
+          const errBox = document.getElementById('loginErrorBox');
+
+          const matched = state.roommates.find(
+            (r) => (r.username || '').toLowerCase() === uname && r.password === pwd
+          );
+          if (!matched) {
+            errBox.textContent = 'Invalid username or password. Check Demo Credentials below.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          errBox.classList.add('hidden');
+          currentUser = matched;
+          localStorage.setItem(SESSION_KEY, matched.id);
+          logAudit(`Logged in via credentials.`);
+          saveState();
+          updateAuthGateUI();
+        });
+
+        // Google Sign-In
+        document.getElementById('googleSignInBtn').addEventListener('click', async () => {
+          const errBox = document.getElementById('loginErrorBox');
+          try {
+            const gUser = await window.RoomSplitCloud.signInWithGoogle();
+            // Default to Admin profile for full cloud sync management
+            currentUser = state.roommates[0];
+            localStorage.setItem(SESSION_KEY, currentUser.id);
+            logAudit(`Signed in with Google (${gUser.email || 'Cloud Account'}).`);
+            saveState();
+            updateAuthGateUI();
+            showToast('Signed in with Google! Cloud Backup is ready.', 'success');
+          } catch (err) {
+            errBox.textContent = err.message || 'Google Sign-In failed.';
+            errBox.classList.remove('hidden');
+          }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          logAudit('Logged out.');
+          saveState();
+          currentUser = null;
+          localStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(SESSION_KEY);
+          updateAuthGateUI();
+        });
+
+        // Room Switcher & Add Room
+        document.getElementById('roomSelect').addEventListener('change', (e) => {
+          state.selectedRoomId = e.target.value;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('addRoomBtn').addEventListener('click', () => {
+          if (!isAdmin()) {
+            showToast('Access denied: Only Admin can create new rooms.', 'error');
+            return;
+          }
+          const newId = `room_${Date.now()}`;
+          const newName = `Room ${state.rooms.length + 1}`;
+          state.rooms.push({ id: newId, name: newName });
+          state.selectedRoomId = newId;
+          logAudit(`Created new room "${newName}".`);
+          saveState();
+          renderAll();
+          showToast(`Created and switched to ${newName}.`, 'success');
+        });
+
+        // Edit Room Name Controls
+        document.getElementById('editRoomBtn')?.addEventListener('click', () => {
+          const bar = document.getElementById('editRoomBar');
+          const input = document.getElementById('editRoomNameInput');
+          const currentRoom = state.rooms.find((r) => r.id === state.selectedRoomId);
+          if (!bar || !input || !currentRoom) return;
+          if (!isAdmin()) {
+            showToast('Access denied: Only Admin can edit room names.', 'error');
+            return;
+          }
+          input.value = currentRoom.name;
+          bar.classList.remove('hidden');
+          input.focus();
+        });
+
+        document.getElementById('cancelEditRoomBtn')?.addEventListener('click', () => {
+          document.getElementById('editRoomBar')?.classList.add('hidden');
+        });
+
+        document.getElementById('saveEditRoomBtn')?.addEventListener('click', () => {
+          const input = document.getElementById('editRoomNameInput');
+          const bar = document.getElementById('editRoomBar');
+          const currentRoom = state.rooms.find((r) => r.id === state.selectedRoomId);
+          if (!input || !currentRoom) return;
+          const newName = input.value.trim();
+          if (!newName) {
+            showToast('Please enter a valid room name.', 'error');
+            return;
+          }
+          const oldName = currentRoom.name;
+          currentRoom.name = newName;
+          logAudit(`Renamed room "${oldName}" to "${newName}".`);
+          saveState();
+          bar?.classList.add('hidden');
+          renderAll();
+          showToast(`Room renamed to "${newName}".`, 'success');
+        });
+
+        // Delete Current Room (Admin only, keeps at least 1 room)
+        document.getElementById('deleteRoomBtn')?.addEventListener('click', () => {
+          if (!isAdmin()) {
+            showToast('Access denied: Only Admin can delete rooms.', 'error');
+            return;
+          }
+          if (state.rooms.length <= 1) {
+            showToast('At least one room must remain.', 'error');
+            return;
+          }
+          const currentRoom = state.rooms.find((r) => r.id === state.selectedRoomId);
+          if (!currentRoom) return;
+          askInlineConfirm(`Delete room "${currentRoom.name}" and all its expenses?`, () => {
+            const deletedId = currentRoom.id;
+            const deletedName = currentRoom.name;
+            state.rooms = state.rooms.filter((r) => r.id !== deletedId);
+            state.expenses = state.expenses.filter((e) => (e.roomId || 'room1') !== deletedId);
+            state.selectedRoomId = state.rooms[0].id;
+            logAudit(`Deleted room "${deletedName}".`);
+            saveState();
+            renderAll();
+            showToast(`Deleted room "${deletedName}".`, 'info');
+          });
+        });
+
+        // Cloud Backup & Restore
+        document.getElementById('saveBackupGmailBtn')?.addEventListener('click', () => {
+          const input = document.getElementById('backupGmailInput');
+          const email = input ? input.value.trim() : '';
+          if (!email || !email.includes('@')) {
+            showToast('Please enter a valid Gmail address.', 'error');
+            return;
+          }
+          state.backupEmail = email;
+          logAudit(`Updated backup Gmail address to ${email}.`);
+          saveState();
+          renderBackupAndAudit();
+          showToast(`Backup Gmail saved: ${email}`, 'success');
+        });
+
+        document.getElementById('cloudBackupNowBtn')?.addEventListener('click', async () => {
+          try {
+            const ts = await window.RoomSplitCloud.backup(state);
+            state.lastBackupAt = ts;
+            logAudit('Backed up all room data to Google Cloud Firestore.');
+            saveState();
+            renderBackupAndAudit();
+            showToast('Cloud backup completed successfully!', 'success');
+          } catch (err) {
+            showToast(err.message || 'Cloud backup failed.', 'error');
+          }
+        });
+
+        document.getElementById('cloudRestoreNowBtn')?.addEventListener('click', async () => {
+          try {
+            const restored = await window.RoomSplitCloud.restore();
+            if (!restored) {
+              showToast('No cloud backup found yet for this account.', 'info');
+              return;
+            }
+            state = restored.state;
+            state.lastBackupAt = restored.updatedAt;
+            saveState();
+            renderAll();
+            showToast('Data restored from Google Cloud backup!', 'success');
+          } catch (err) {
+            showToast(err.message || 'Cloud restore failed.', 'error');
+          }
+        });
+
+        // Manual JSON File Export & Import
+        document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `roomsplit6-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          logAudit('Exported manual JSON backup file.');
+          saveState();
+          renderBackupAndAudit();
+          showToast('JSON backup downloaded! You can save it to Google Drive.', 'success');
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!Array.isArray(parsed.roommates) || !Array.isArray(parsed.expenses)) {
+                throw new Error('Invalid backup file format.');
+              }
+              state = parsed;
+              logAudit(`Imported JSON backup from "${file.name}".`);
+              saveState();
+              renderAll();
+              showToast('Backup imported successfully!', 'success');
+            } catch (err) {
+              showToast('Could not import file: Invalid JSON backup.', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Expense modal, filters & reset controls
+        document.getElementById('monthSelect')?.addEventListener('change', (e) => {
+          state.selectedMonth = e.target.value;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('openAddExpenseBtn')?.addEventListener('click', () => openExpenseModal(null));
+        document.getElementById('mobileAddBtn')?.addEventListener('click', () => openExpenseModal(null));
+        document.getElementById('closeExpenseModalBtn')?.addEventListener('click', closeExpenseModal);
+        document.getElementById('cancelExpenseBtn')?.addEventListener('click', closeExpenseModal);
+
+        document.getElementById('expenseModal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'expenseModal') closeExpenseModal();
+        });
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            modalPaymentMode = btn.dataset.mode;
+            renderModalSelectors();
+          });
+        });
+
+        document.getElementById('splitEqualBtn')?.addEventListener('click', () => {
+          modalSplitType = 'equal';
+          modalSplitWith = state.roommates.map((r) => r.id);
+          renderModalSelectors();
+        });
+
+        document.getElementById('splitCustomBtn')?.addEventListener('click', () => {
+          modalSplitType = 'custom';
+          if (modalSplitWith.length === 0) {
+            modalSplitWith = state.roommates.map((r) => r.id);
+          }
+          renderModalSelectors();
+        });
+
+        document.getElementById('selectAllSplitBtn')?.addEventListener('click', () => {
+          modalSplitWith = state.roommates.map((r) => r.id);
+          renderModalSelectors();
+        });
+
+        document.getElementById('clearSplitBtn')?.addEventListener('click', () => {
+          modalSplitWith = [];
+          renderModalSelectors();
+        });
+
+        document.getElementById('expenseAmount')?.addEventListener('input', updateSplitPreview);
+
+        // Inline Expense Calculator Logic
+        let calcExpr = '';
+        const calcPanel = document.getElementById('inlineCalcPanel');
+        const calcDisplay = document.getElementById('calcDisplay');
+
+        function evalSafeCalc(expr) {
+          const cleaned = String(expr || '').replace(/[^0-9+\-*/.]/g, '');
+          if (!cleaned) return 0;
+          const result = Function(`"use strict"; return (${cleaned})`)();
+          return Number.isFinite(result) ? Math.round(result * 100) / 100 : NaN;
+        }
+
+        document.getElementById('toggleCalcBtn')?.addEventListener('click', () => {
+          if (!calcPanel) return;
+          calcPanel.classList.toggle('hidden');
+          if (!calcPanel.classList.contains('hidden')) {
+            const currentAmt = document.getElementById('expenseAmount')?.value || '';
+            calcExpr = currentAmt;
+            if (calcDisplay) {
+              calcDisplay.value = calcExpr || '';
+              calcDisplay.focus();
+            }
+          }
+        });
+
+        function applyCalcResultToAmount() {
+          try {
+            const res = evalSafeCalc(calcExpr || calcDisplay?.value || '0');
+            if (Number.isFinite(res) && res > 0) {
+              const amtInput = document.getElementById('expenseAmount');
+              if (amtInput) amtInput.value = res.toFixed(2);
+              calcExpr = String(res);
+              if (calcDisplay) calcDisplay.value = calcExpr;
+              updateSplitPreview();
+              calcPanel?.classList.add('hidden');
+            } else {
+              showToast('Calculate a positive amount first.', 'error');
+            }
+          } catch (_) {
+            showToast('Invalid calculation expression.', 'error');
+          }
+        }
+
+        // Sync direct keyboard / numpad typing in calculator display
+        calcDisplay?.addEventListener('input', () => {
+          const cleaned = calcDisplay.value.replace(/[^0-9+\-*/.]/g, '');
+          calcDisplay.value = cleaned;
+          calcExpr = cleaned;
+        });
+
+        // Support Enter to calculate & apply directly to Amount, Escape to close
+        calcDisplay?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyCalcResultToAmount();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            calcPanel?.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.calc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.calc;
+            if (key === 'C') {
+              calcExpr = '';
+            } else if (key === 'DEL') {
+              calcExpr = calcExpr.slice(0, -1);
+            } else if (key === '=') {
+              try {
+                const res = evalSafeCalc(calcExpr);
+                calcExpr = Number.isFinite(res) ? String(res) : '';
+              } catch (_) {
+                calcExpr = '';
+              }
+            } else {
+              calcExpr += key;
+            }
+            if (calcDisplay) calcDisplay.value = calcExpr || '0';
+          });
+        });
+
+        document.getElementById('applyCalcBtn')?.addEventListener('click', applyCalcResultToAmount);
+
+        document.getElementById('expenseForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById('expenseFormError');
+          const amount = parseFloat(document.getElementById('expenseAmount').value);
+          const date = document.getElementById('expenseDate').value;
+          const category = document.getElementById('expenseCategory').value;
+          const note = document.getElementById('expenseNote').value.trim();
+          const editId = document.getElementById('editExpenseId').value;
+
+          if (!Number.isFinite(amount) || amount <= 0) {
+            errBox.textContent = 'Please enter a valid positive amount in INR (₹).';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          if (!date) {
+            errBox.textContent = 'Please choose a valid expense date.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          const finalSplitWith =
+            modalSplitType === 'equal'
+              ? state.roommates.map((r) => r.id)
+              : modalSplitWith.filter((id) => state.roommates.some((r) => r.id === id));
+
+          if (finalSplitWith.length === 0) {
+            errBox.textContent = 'Please select at least 1 roommate to split this expense with.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          errBox.classList.add('hidden');
+
+          const payload = {
+            id: editId || `exp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            date,
+            amount: Math.round(amount * 100) / 100,
+            paidBy: modalPaidBy,
+            category,
+            paymentMode: modalPaymentMode,
+            note,
+            splitType: modalSplitType,
+            splitWith: finalSplitWith,
+          };
+
+          if (editId) {
+            state.expenses = state.expenses.map((item) => (item.id === editId ? payload : item));
+            showToast('Expense entry updated.', 'success');
+          } else {
+            state.expenses.unshift(payload);
+            showToast('New expense added to ledger.', 'success');
+          }
+
+          // Switch selected month to the expense's month so user sees it right away
+          const expMonth = date.slice(0, 7);
+          if (expMonth.length === 7) {
+            state.selectedMonth = expMonth;
+          }
+
+          saveState();
+          closeExpenseModal();
+          renderAll();
+        });
+
+        // Ledger Filters
+        document.getElementById('searchExpenseInput')?.addEventListener('input', renderLedger);
+        document.getElementById('filterCategorySelect')?.addEventListener('change', renderLedger);
+        document.getElementById('filterPayerSelect')?.addEventListener('change', renderLedger);
+
+        // Export & Reset Controls
+        document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
+          const box = document.getElementById('exportOutputBox');
+          const ta = document.getElementById('exportTextarea');
+          ta.value = JSON.stringify(state, null, 2);
+          box.classList.remove('hidden');
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('JSON backup copied to clipboard & shown below.', 'success');
+          } catch (_) {
+            showToast('JSON backup ready below.', 'info');
+          }
+        });
+
+        document.getElementById('copySummaryBtn')?.addEventListener('click', () => {
+          const box = document.getElementById('exportOutputBox');
+          const ta = document.getElementById('exportTextarea');
+          ta.value = buildMonthlyBillText();
+          box.classList.remove('hidden');
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Monthly bill text copied to clipboard!', 'success');
+          } catch (_) {
+            showToast('Monthly bill text ready below.', 'info');
+          }
+        });
+
+        document.getElementById('resetSampleDataBtn')?.addEventListener('click', () => {
+          askInlineConfirm('Reset all roommates, expenses, and settlements back to default sample data?', () => {
+            state = createSampleData();
+            saveState();
+            renderAll();
+            showToast('Sample 6-roommate data restored.', 'success');
+          });
+        });
+
+        // Inline confirmation buttons
+        document.getElementById('inlineConfirmCancel')?.addEventListener('click', hideInlineConfirm);
+        document.getElementById('inlineConfirmOk')?.addEventListener('click', () => {
+          const cb = pendingConfirmCallback;
+          hideInlineConfirm();
+          if (typeof cb === 'function') cb();
+        });
+      }
+
+      // Initialize App with Security Gate
+      bindEvents();
+      currentUser = getCurrentUserFromSession();
+      updateAuthGateUI();
+    })();
+  </script>
+</body>
+</html>
